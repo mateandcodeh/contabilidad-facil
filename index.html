@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Balance Pro 10C - Hoja de Trabajo Contable Autocontenida</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --border: #cbd5e1;
+    --border-light: #e2e8f0;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --primary: #1e3a8a;
+    --primary-light: #2563eb;
+    --primary-soft: #eff6ff;
+    --accent: #0f766e;
+    --accent-soft: #f0fdfa;
+    --warn: #b45309;
+    --warn-soft: #fffbeb;
+    --danger: #b91c1c;
+    --danger-soft: #fef2f2;
+    --success: #15803d;
+    --success-soft: #f0fdf4;
+    --radius: 10px;
+    --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+    color: #fff;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.15);
+  }
+
+  .header-inner {
+    max-width: 1480px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .brand p {
+    margin: 0.25rem 0 0;
+    font-size: 0.875rem;
+    color: #bfdbfe;
+  }
+
+  .status-pill {
+    display: inline-block;
+    margin-top: 0.4rem;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #e0f2fe;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* Buttons */
+  button {
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 0.55rem 0.95rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  button:active { transform: translateY(1px); }
+
+  .btn-primary { background: var(--primary-light); color: #fff; }
+  .btn-primary:hover { background: #1d4ed8; }
+
+  .btn-white { background: #fff; color: var(--primary); border-color: #dbeafe; }
+  .btn-white:hover { background: #eff6ff; }
+
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-accent:hover { background: #115e59; }
+
+  .btn-warn { background: #d97706; color: #fff; }
+  .btn-warn:hover { background: #b45309; }
+
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-danger:hover { background: #991b1b; }
+
+  .btn-ghost { background: var(--surface-alt); color: var(--text); border-color: var(--border); }
+  .btn-ghost:hover { background: #e2e8f0; }
+
+  .btn-sm { padding: 0.35rem 0.65rem; font-size: 0.78rem; }
+
+  /* Container & Navigation */
+  main {
+    max-width: 1480px;
+    margin: 1.25rem auto 3rem;
+    padding: 0 1rem;
+  }
+
+  .tabs-bar {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    display: flex;
+    overflow-x: auto;
+    border: 1px solid var(--border-light);
+    margin-bottom: 1.25rem;
+  }
+
+  .tab-btn {
+    background: transparent;
+    color: var(--text-muted);
+    border: none;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    padding: 0.9rem 1.2rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  .tab-btn:hover { background: var(--surface-alt); color: var(--text); }
+  .tab-btn.active {
+    color: var(--primary-light);
+    border-bottom-color: var(--primary-light);
+    background: var(--primary-soft);
+  }
+
+  /* Cards & Panels */
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-light);
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary);
+    border-left: 4px solid var(--primary-light);
+    padding-left: 0.65rem;
+  }
+
+  .hidden { display: none !important; }
+
+  /* Forms & Inputs */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; }
+
+  label.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 0.5rem 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.88rem;
+    color: var(--text);
+    background: #fff;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: 2px solid rgba(37, 99, 235, 0.25);
+    border-color: var(--primary-light);
+  }
+
+  input.num, .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* Tables */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+  }
+
+  th, td {
+    padding: 0.55rem 0.65rem;
+    border: 1px solid var(--border-light);
+    vertical-align: middle;
+  }
+
+  thead th {
+    background: #f1f5f9;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  tbody tr:hover { background: #f8fafc; }
+
+  /* 10-Column Worksheet Specific Styling */
+  table.worksheet { min-width: 1120px; font-size: 0.8rem; }
+  table.worksheet thead th { color: #fff; border-color: rgba(255,255,255,0.2); text-align: center; }
+  .th-main { background: #1e293b !important; text-align: left !important; min-width: 190px; }
+  .th-saldos { background: #1e3a8a !important; }
+  .th-ajustes { background: #9a3412 !important; }
+  .th-ajustados { background: #115e59 !important; }
+  .th-activo { background: #166534 !important; }
+  .th-pasivo { background: #991b1b !important; }
+  .th-rn { background: #6b21a8 !important; }
+  .th-rp { background: #3730a3 !important; }
+
+  .col-ajustes { background: #fff7ed; }
+  .col-ajustados { background: #f0fdfa; }
+  .col-activo { background: #f0fdf4; font-weight: 600; }
+  .col-pasivo { background: #fef2f2; font-weight: 600; }
+  .col-rn { background: #faf5ff; font-weight: 600; }
+  .col-rp { background: #eef2ff; font-weight: 600; }
+
+  .row-subtotal td { background: #e2e8f0 !important; font-weight: 700; border-top: 2px solid #94a3b8; }
+  .row-resultado td { background: #dbeafe !important; font-weight: 700; color: #1e3a8a; }
+  .row-total td { background: #0f172a !important; color: #fff !important; font-weight: 700; font-size: 0.85rem; }
+
+  /* Badges & Boxes */
+  .badge {
+    display: inline-block;
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+  .badge-type { background: #e2e8f0; color: #334155; }
+  .badge-new { background: #fef08a; color: #854d0e; }
+  .badge-ok { background: #dcfce7; color: #166534; }
+  .badge-err { background: #fee2e2; color: #991b1b; }
+
+  .info-box {
+    background: var(--primary-soft);
+    border: 1px solid #bfdbfe;
+    color: #1e3a8a;
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+  }
+
+  .sub-panel {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .alert {
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 0.6rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid transparent;
+  }
+  .alert-success { background: var(--success-soft); color: var(--success); border-color: #bbf7d0; }
+  .alert-error { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
+  .alert-info { background: var(--primary-soft); color: var(--primary); border-color: #bfdbfe; }
+
+  .capital-banner {
+    margin-top: 1rem;
+    background: var(--primary-soft);
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* Modal */
+  dialog {
+    border: none;
+    border-radius: 12px;
+    padding: 0;
+    max-width: 440px;
+    width: 92%;
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
+  }
+  dialog::backdrop { background: rgba(15, 23, 42, 0.6); }
+  .modal-body { padding: 1.25rem; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1.25rem; }
+
+  /* Print Styles */
+  @page { size: A4 landscape; margin: 10mm; }
+  @media print {
+    body { background: #fff; }
+    header, .tabs-bar, #alertArea, .no-print { display: none !important; }
+    main { margin: 0; padding: 0; max-width: none; }
+    .card { box-shadow: none; border: none; padding: 0; }
+    .tab-panel { display: none !important; }
+    #panel-planilla { display: block !important; }
+    .table-wrap { border: none; overflow: visible; }
+    table.worksheet { min-width: 0; width: 100%; font-size: 7.5pt; }
+    table.worksheet th, table.worksheet td { border: 0.5pt solid #000 !important; color: #000 !important; background: #fff !important; padding: 3px 4px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>📊 Balance Pro 10C</h1>
+      <p>Hoja de Trabajo Contable de 10 Columnas · Autocontenido y Offline</p>
+      <span class="status-pill" id="saveBadge">Guardado automáticamente en este navegador</span>
+    </div>
+    <div class="toolbar">
+      <button class="btn-white" id="btnCargarEjemplo" title="Cargar un ejercicio completo de prueba">✨ Cargar Ejemplo</button>
+      <button class="btn-warn" id="btnModoEdicion">✏️ Edición Rápida</button>
+      <button class="btn-primary" id="btnCalcular">🧮 Calcular Planilla</button>
+      <button class="btn-white" id="btnImprimir">🖨️ Imprimir</button>
+      <button class="btn-white" id="btnExportar">⬇️ Exportar JSON</button>
+      <button class="btn-white" id="btnImportar">⬆️ Importar JSON</button>
+      <input type="file" id="fileImport" accept=".json,application/json" class="hidden">
+      <button class="btn-danger" id="btnReiniciar">🗑️ Limpiar Todo</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="alertArea"></div>
+
+  <nav class="tabs-bar" role="tablist">
+    <button class="tab-btn active" data-tab="saldos">1. Saldos Iniciales</button>
+    <button class="tab-btn" data-tab="arqueo">2. Arqueo de Caja</button>
+    <button class="tab-btn" data-tab="conciliacion">3. Conciliación Bancaria</button>
+    <button class="tab-btn" data-tab="depuracion">4. Depuración Deudores</button>
+    <button class="tab-btn" data-tab="asientos">5. Asientos de Ajuste</button>
+    <button class="tab-btn" data-tab="planilla">6. Planilla 10 Columnas</button>
+    <button class="tab-btn" data-tab="libros">7. Libro Diario y Mayor</button>
+  </nav>
+
+  <!-- TAB 1: SALDOS INICIALES -->
+  <section id="panel-saldos" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Saldos Iniciales — Plan de Cuentas</h2>
+        <div style="display:flex; gap:0.5rem;">
+          <button class="btn-primary" id="btnAgregarCuenta">+ Agregar Cuenta</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="min-width:220px; text-align:left;">Nombre de la Cuenta</th>
+              <th style="width:140px; text-align:right;">Saldo Debe ($)</th>
+              <th style="width:140px; text-align:right;">Saldo Haber ($)</th>
+              <th style="min-width:210px;">Clasificación Contable</th>
+              <th style="width:70px; text-align:center;">Quitar</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyCuentas"></tbody>
+        </table>
+      </div>
+
+      <div class="capital-banner">
+        <div>
+          <strong style="color:var(--primary);">Capital Social (Cálculo automático por partida doble)</strong>
+          <div style="font-size:0.8rem; color:var(--text-muted);">Diferencia entre Total Saldos Deudores y Total Saldos Acreedores ingresados</div>
+        </div>
+        <div style="font-size:1.2rem; font-weight:800; color:var(--primary);" id="displayCapital">$ 0</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: ARQUEO DE CAJA -->
+  <section id="panel-arqueo" class="tab-panel hidden">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Arqueo de Caja</h2>
+        <button class="btn-primary" id="btnAplicarArqueo">✓ Aplicar Ajuste de Arqueo</button>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:1rem;">
+        <label class="field">
+          Saldo según Mayor de Caja (Debe)
+          <input type="number" id="inpCajaLibros" class="num" placeholder="0.00" step="0.01">
+        </label>
+        <label class="field">
+          Recuento Físico de Efectivo (Arqueo Real)
+          <input type="number" id="inpCajaFisico" class="num" placeholder="0.00" step="0.01">
+        </label>
+      </div>
+
+      <div class="sub-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+          <strong style="color:var(--primary);">Comprobantes / Vales / Anticipos encontrados sin registrar</strong>
+          <button class="btn-primary btn-sm" id="btnAddItemArqueo">+ Agregar Comprobante</button>
+        </div>
+        <div id="listaArqueo" style="display:flex; flex-direction:column; gap:0.5rem;"></div>
+      </div>
+
+      <div id="resArqueo" class="info-box hidden"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: CONCILIACIÓN BANCARIA -->
+  <section id="panel-conciliacion" class="tab-panel hidden">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Conciliación Bancaria</h2>
+        <button class="btn-accent" id="btnAplicarConciliacion">✓ Aplicar Conciliación</button>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:1rem;">
+        <label class="field">
+          Cuenta Bancaria en Planilla
+          <input type="text" id="inpNombreBanco" value="Banco Cuenta Corriente" placeholder="Ej: Banco Nación c/c">
+        </label>
+        <label class="field">
+          Saldo según Libros Contables
+          <input type="number" id="inpBancoLibros" class="num" placeholder="0.00" step="0.01">
+        </label>
+        <label class="field">
+          Saldo según Extracto Bancario
+          <input type="number" id="inpBancoExtracto" class="num" placeholder="0.00" step="0.01">
+        </label>
+      </div>
+
+      <div class="sub-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+          <strong style="color:var(--accent);">Partidas Conciliatorias (Permanentes = generan asiento | Transitorias = solo control)</strong>
+          <button class="btn-accent btn-sm" id="btnAddDifBanco">+ Agregar Partida</button>
+        </div>
+        <div id="listaConciliacion" style="display:flex; flex-direction:column; gap:0.65rem;"></div>
+      </div>
+
+      <div id="resConciliacion" class="info-box hidden"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: DEPURACIÓN DE DEUDORES -->
+  <section id="panel-depuracion" class="tab-panel hidden">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Depuración de Deudores</h2>
+        <div style="display:flex; gap:0.5rem;">
+          <button class="btn-ghost" id="btnAddDepuracion">+ Nuevo Registro</button>
+          <button class="btn-primary" id="btnAplicarDepuracion">✓ Aplicar Depuración</button>
+        </div>
+      </div>
+      <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0;">
+        Cargá ajustes directos (A+ en Debe / A− en Haber) sobre cuentas de créditos ya existentes en Saldos Iniciales, o utilizá el asistente rápido inferior para reclasificar morosos, gestión judicial e incobrables.
+      </p>
+
+      <div id="listaDepuracion" style="display:flex; flex-direction:column; gap:0.75rem; margin-bottom:1rem;"></div>
+      <div id="resDepuracion" class="info-box hidden"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Asistente Rápido de Reclasificación / Previsión</h2>
+      </div>
+      <div class="grid-4">
+        <label class="field">
+          Operación
+          <select id="selTipoDeudor">
+            <option value="moroso">Deudores por Ventas → Deudores Morosos</option>
+            <option value="judicial">Deudores Morosos → Deudores en Gestión Judicial</option>
+            <option value="incobrable">Dar de baja como Deudores Incobrables (RN)</option>
+            <option value="prevision">Constituir Previsión p/ Incobrables (Reg A−)</option>
+          </select>
+        </label>
+        <label class="field">
+          Cuenta Origen (Acredita)
+          <input type="text" id="inpDeudorOrigen" value="Deudores por Ventas">
+        </label>
+        <label class="field">
+          Cuenta Destino (Debita)
+          <input type="text" id="inpDeudorDestino" value="Deudores Morosos">
+        </label>
+        <label class="field">
+          Importe ($)
+          <input type="number" id="inpDeudorMonto" class="num" placeholder="0.00" step="0.01">
+        </label>
+      </div>
+      <div style="margin-top:0.85rem; display:flex; justify-content:flex-end;">
+        <button class="btn-primary" id="btnCrearAsientoDeudor">+ Generar Asiento de Ajuste</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: ASIENTOS DE AJUSTE -->
+  <section id="panel-asientos" class="tab-panel hidden">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Asientos Contables de Ajuste y Devengamientos</h2>
+        <button class="btn-primary" id="btnNuevoAsiento">+ Nuevo Asiento Manual</button>
+      </div>
+      <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0;">
+        Registrá amortizaciones, devengamientos de seguros/alquileres, costo de mercaderías vendidas (CMV) o cualquier ajuste por partida doble. Solo los asientos cuadrados (Debe = Haber) impactan en la planilla.
+      </p>
+      <div id="listaAsientos" style="display:flex; flex-direction:column; gap:1rem;"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: PLANILLA 10 COLUMNAS -->
+  <section id="panel-planilla" class="tab-panel hidden">
+    <div class="card">
+      <div class="card-header no-print">
+        <h2 class="card-title">Hoja de Trabajo — Balance de 10 Columnas</h2>
+        <div style="display:flex; gap:0.5rem; align-items:center;">
+          <span id="badgeEditActivo" class="badge badge-new hidden">Modo Edición Rápida Activo</span>
+          <button class="btn-primary btn-sm" id="btnRecalcularPlanilla">🔄 Recalcular</button>
+          <button class="btn-ghost btn-sm" id="btnImprimirPlanilla">🖨️ Imprimir / PDF</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="worksheet">
+          <thead>
+            <tr>
+              <th rowspan="2" class="th-main">CUENTAS</th>
+              <th colspan="2" class="th-saldos">SALDOS</th>
+              <th colspan="2" class="th-ajustes">AJUSTES</th>
+              <th colspan="2" class="th-ajustados">SALDOS AJUSTADOS</th>
+              <th rowspan="2" class="th-activo">ACTIVO</th>
+              <th rowspan="2" class="th-pasivo">PASIVO + PN</th>
+              <th rowspan="2" class="th-rn">R. NEGATIVO</th>
+              <th rowspan="2" class="th-rp">R. POSITIVO</th>
+            </tr>
+            <tr>
+              <th class="th-saldos">Debe</th>
+              <th class="th-saldos">Haber</th>
+              <th class="th-ajustes">Debe</th>
+              <th class="th-ajustes">Haber</th>
+              <th class="th-ajustados">Debe</th>
+              <th class="th-ajustados">Haber</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyPlanilla">
+            <tr>
+              <td colspan="11" style="text-align:center; padding:2.5rem; color:var(--text-muted);">
+                Cargá tus cuentas en <strong>Saldos Iniciales</strong> (o pulsá <strong>✨ Cargar Ejemplo</strong> arriba) y luego hacé clic en <strong>Calcular Planilla</strong>.
+              </td>
+            </tr>
+          </tbody>
+          <tfoot id="tfootPlanilla"></tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 7: LIBRO DIARIO Y MAYOR -->
+  <section id="panel-libros" class="tab-panel hidden">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Libro Diario de Ajustes</h2>
+        </div>
+        <div id="vistaLibroDiario"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Libro Mayor por Cuenta</h2>
+        </div>
+        <label class="field" style="margin-bottom:1rem;">
+          Seleccionar Cuenta
+          <select id="selCuentaMayor"></select>
+        </label>
+        <div id="vistaLibroMayor"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="modalConfirm">
+  <div class="modal-body">
+    <h3 id="modalTitulo" style="margin:0 0 0.5rem; color:var(--primary);">Confirmar acción</h3>
+    <p id="modalTexto" style="margin:0; font-size:0.9rem; color:var(--text-muted);"></p>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="modalCancelar">Cancelar</button>
+      <button class="btn-danger" id="modalAceptar">Confirmar</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const STORAGE_KEY = 'balance_pro_10c_v1';
+
+  const ACCOUNT_TYPES = {
+    A: 'A - Activo',
+    P: 'P - Pasivo',
+    PN: 'PN - Patrimonio Neto',
+    RN: 'RN - Resultado Negativo',
+    RP: 'RP - Resultado Positivo',
+    REG_A_PLUS: 'Reg A+ (Regularizadora Activo +)',
+    REG_A_MINUS: 'Reg A− (Regularizadora Activo −)'
+  };
+
+  let state = {
+    cuentas: [],
+    arqueo: {
+      saldoLibros: '',
+      arqueoFisico: '',
+      items: []
+    },
+    conciliacion: {
+      nombreBanco: 'Banco Cuenta Corriente',
+      saldoLibros: '',
+      saldoExtracto: '',
+      diferencias: []
+    },
+    depuraciones: [],
+    asientos: [],
+    ajustesArqueo: [],
+    ajustesConciliacion: [],
+    modoEdicion: false,
+    planillaCalculada: false
+  };
+
+  // Helpers
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const num = v => {
+    const n = parseFloat(v);
+    return Number.isFinite(n) ? n : 0;
+  };
+  const fmt = v => {
+    if (!v || Math.abs(v) < 0.005) return '-';
+    return v.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  };
+  const normName = s => String(s || '').trim().replace(/\s+/g, ' ').toLowerCase();
+  const escapeHtml = s => String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      const badge = document.getElementById('saveBadge');
+      badge.textContent = 'Guardado localmente · ' + new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+    } catch (e) {
+      console.warn('No se pudo guardar en localStorage', e);
+    }
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        state = { ...state, ...parsed };
+      }
+    } catch (e) {
+      console.warn('Error cargando estado', e);
+    }
+  }
+
+  function notify(msg, type = 'info') {
+    const area = document.getElementById('alertArea');
+    const div = document.createElement('div');
+    div.className = `alert alert-${type}`;
+    div.innerHTML = `<span>${escapeHtml(msg)}</span><button class="btn-ghost btn-sm" onclick="this.parentElement.remove()">✕</button>`;
+    area.appendChild(div);
+    setTimeout(() => div.remove(), 5500);
+  }
+
+  function confirmModal(title, text) {
+    return new Promise(resolve => {
+      const dlg = document.getElementById('modalConfirm');
+      document.getElementById('modalTitulo').textContent = title;
+      document.getElementById('modalTexto').textContent = text;
+      const cleanup = val => {
+        dlg.close();
+        resolve(val);
+      };
+      document.getElementById('modalCancelar').onclick = () => cleanup(false);
+      document.getElementById('modalAceptar').onclick = () => cleanup(true);
+      dlg.showModal();
+    });
+  }
+
+  // Navigation
+  function switchTab(tabId) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== `panel-${tabId}`));
+    if (tabId === 'libros') renderLibros();
+  }
+
+  // Capital calculation
+  function getCapitalInicial() {
+    const filtradas = state.cuentas.filter(c => normName(c.nombre) !== 'capital');
+    const totalD = filtradas.reduce((acc, c) => acc + num(c.saldoD), 0);
+    const totalH = filtradas.reduce((acc, c) => acc + num(c.saldoH), 0);
+    return totalD - totalH;
+  }
+
+  // Render Tab 1: Saldos Iniciales
+  function renderCuentas() {
+    const tbody = document.getElementById('tbodyCuentas');
+    const capital = getCapitalInicial();
+    document.getElementById('displayCapital').textContent = '$ ' + fmt(capital);
+
+    if (state.cuentas.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:2rem; color:var(--text-muted);">No hay cuentas cargadas. Hacé clic en <strong>+ Agregar Cuenta</strong> o cargá un ejemplo.</td></tr>`;
+      return;
+    }
+
+    const rows = state.cuentas.map(c => `
+      <tr>
+        <td><input type="text" value="${escapeHtml(c.nombre)}" placeholder="Nombre de cuenta..." onchange="App.updCuenta('${c.id}', 'nombre', this.value)"></td>
+        <td><input type="number" class="num" step="0.01" value="${c.saldoD || ''}" placeholder="0.00" onchange="App.updCuenta('${c.id}', 'saldoD', this.value)"></td>
+        <td><input type="number" class="num" step="0.01" value="${c.saldoH || ''}" placeholder="0.00" onchange="App.updCuenta('${c.id}', 'saldoH', this.value)"></td>
+        <td>
+          <select onchange="App.updCuenta('${c.id}', 'tipo', this.value)">
+            ${Object.entries(ACCOUNT_TYPES).map(([k, label]) => `<option value="${k}" ${c.tipo === k ? 'selected' : ''}>${label}</option>`).join('')}
+          </select>
+        </td>
+        <td style="text-align:center;">
+          <button class="btn-danger btn-sm" onclick="App.delCuenta('${c.id}')" title="Eliminar">✕</button>
+        </td>
+      </tr>
+    `).join('');
+
+    const capRow = `
+      <tr style="background:var(--primary-soft); font-weight:700;">
+        <td>Capital <span class="badge badge-type">Automático</span></td>
+        <td class="num">${capital < 0 ? fmt(Math.abs(capital)) : '-'}</td>
+        <td class="num">${capital > 0 ? fmt(capital) : '-'}</td>
+        <td>PN - Patrimonio Neto</td>
+        <td style="text-align:center; color:var(--primary);">🔒</td>
+      </tr>
+    `;
+
+    tbody.innerHTML = rows + capRow;
+  }
+
+  // Render Tab 2: Arqueo
+  function renderArqueo() {
+    document.getElementById('inpCajaLibros').value = state.arqueo.saldoLibros;
+    document.getElementById('inpCajaFisico').value = state.arqueo.arqueoFisico;
+    const box = document.getElementById('listaArqueo');
+    if (state.arqueo.items.length === 0) {
+      box.innerHTML = `<div style="font-size:0.82rem; color:var(--text-muted);">Sin comprobantes pendientes de contabilizar.</div>`;
+      return;
+    }
+    box.innerHTML = state.arqueo.items.map(it => `
+      <div class="grid-4" style="align-items:center; background:#fff; padding:0.5rem; border:1px solid var(--border-light); border-radius:6px;">
+        <input type="text" value="${escapeHtml(it.cuenta)}" placeholder="Cuenta (ej: Anticipo a Proveedores)" onchange="App.updItemArqueo('${it.id}', 'cuenta', this.value)">
+        <input type="number" class="num" step="0.01" value="${it.monto || ''}" placeholder="Importe ($)" onchange="App.updItemArqueo('${it.id}', 'monto', this.value)">
+        <select onchange="App.updItemArqueo('${it.id}', 'tipo', this.value)">
+          ${Object.entries(ACCOUNT_TYPES).map(([k, label]) => `<option value="${k}" ${it.tipo === k ? 'selected' : ''}>${label}</option>`).join('')}
+        </select>
+        <button class="btn-danger btn-sm" onclick="App.delItemArqueo('${it.id}')">Quitar</button>
+      </div>
+    `).join('');
+  }
+
+  function aplicarArqueo() {
+    const libros = num(document.getElementById('inpCajaLibros').value);
+    const fisico = num(document.getElementById('inpCajaFisico').value);
+    state.arqueo.saldoLibros = document.getElementById('inpCajaLibros').value;
+    state.arqueo.arqueoFisico = document.getElementById('inpCajaFisico').value;
+
+    const totalComp = state.arqueo.items.reduce((s, i) => s + num(i.monto), 0);
+    const esperado = libros - totalComp;
+    const diferencia = esperado - fisico; // > 0 faltante, < 0 sobrante
+
+    state.ajustesArqueo = [];
+    const cajaBase = state.cuentas.find(c => normName(c.nombre) === 'caja');
+    if (cajaBase && libros > 0) {
+      cajaBase.saldoD = libros;
+      cajaBase.saldoH = 0;
+    }
+
+    state.arqueo.items.forEach(it => {
+      const m = num(it.monto);
+      if (m > 0 && it.cuenta.trim()) {
+        state.ajustesArqueo.push({ cuenta: it.cuenta.trim(), debe: m, haber: 0, tipo: it.tipo || 'A' });
+        state.ajustesArqueo.push({ cuenta: 'Caja', debe: 0, haber: m, tipo: 'A' });
+      }
+    });
+
+    let msgExtra = 'Sin diferencias de efectivo.';
+    if (diferencia > 0.005) {
+      state.ajustesArqueo.push({ cuenta: 'Faltante de Caja', debe: diferencia, haber: 0, tipo: 'RN' });
+      state.ajustesArqueo.push({ cuenta: 'Caja', debe: 0, haber: diferencia, tipo: 'A' });
+      msgExtra = `Faltante detectado: $ ${fmt(diferencia)} (Debita Faltante de Caja [RN] / Acredita Caja [A]).`;
+    } else if (diferencia < -0.005) {
+      const sob = Math.abs(diferencia);
+      state.ajustesArqueo.push({ cuenta: 'Caja', debe: sob, haber: 0, tipo: 'A' });
+      state.ajustesArqueo.push({ cuenta: 'Sobrante de Caja', debe: 0, haber: sob, tipo: 'RP' });
+      msgExtra = `Sobrante detectado: $ ${fmt(sob)} (Debita Caja [A] / Acredita Sobrante de Caja [RP]).`;
+    }
+
+    const res = document.getElementById('resArqueo');
+    res.classList.remove('hidden');
+    res.innerHTML = `
+      <strong>Resultado del Arqueo:</strong><br>
+      • Saldo según libros: $ ${fmt(libros)} | Comprobantes descontados: $ ${fmt(totalComp)} | Saldo esperado: $ ${fmt(esperado)}<br>
+      • Arqueo físico real: $ ${fmt(fisico)}<br>
+      • ${msgExtra}
+    `;
+    renderCuentas();
+    saveState();
+    notify('Ajustes de Arqueo de Caja aplicados correctamente.', 'success');
+  }
+
+  // Render Tab 3: Conciliación
+  function renderConciliacion() {
+    document.getElementById('inpNombreBanco').value = state.conciliacion.nombreBanco;
+    document.getElementById('inpBancoLibros').value = state.conciliacion.saldoLibros;
+    document.getElementById('inpBancoExtracto').value = state.conciliacion.saldoExtracto;
+    const box = document.getElementById('listaConciliacion');
+    if (state.conciliacion.diferencias.length === 0) {
+      box.innerHTML = `<div style="font-size:0.82rem; color:var(--text-muted);">Sin diferencias cargadas.</div>`;
+      return;
+    }
+    box.innerHTML = state.conciliacion.diferencias.map(d => `
+      <div style="background:#fff; padding:0.65rem; border:1px solid var(--border-light); border-radius:6px; display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:0.5rem; align-items:center;">
+        <input type="text" value="${escapeHtml(d.concepto)}" placeholder="Concepto (ej: Gastos bancarios)" onchange="App.updDifBanco('${d.id}', 'concepto', this.value)">
+        <select onchange="App.updDifBanco('${d.id}', 'clase', this.value)">
+          <option value="P" ${d.clase === 'P' ? 'selected' : ''}>Permanente (Ajusta)</option>
+          <option value="T" ${d.clase === 'T' ? 'selected' : ''}>Transitoria (No ajusta)</option>
+        </select>
+        <select onchange="App.updDifBanco('${d.id}', 'sentido', this.value)">
+          <option value="resta" ${d.sentido === 'resta' ? 'selected' : ''}>Resta Banco (Nota Débito / Comisión)</option>
+          <option value="suma" ${d.sentido === 'suma' ? 'selected' : ''}>Suma Banco (Nota Crédito / Interés)</option>
+        </select>
+        <input type="number" class="num" step="0.01" value="${d.importe || ''}" placeholder="Importe ($)" onchange="App.updDifBanco('${d.id}', 'importe', this.value)">
+        <input type="text" value="${escapeHtml(d.cuenta)}" placeholder="Contrapartida (ej: Gastos Bancarios)" onchange="App.updDifBanco('${d.id}', 'cuenta', this.value)">
+        <select onchange="App.updDifBanco('${d.id}', 'tipoCuenta', this.value)">
+          ${Object.entries(ACCOUNT_TYPES).map(([k, label]) => `<option value="${k}" ${d.tipoCuenta === k ? 'selected' : ''}>${label}</option>`).join('')}
+        </select>
+        <button class="btn-danger btn-sm" onclick="App.delDifBanco('${d.id}')">Quitar</button>
+      </div>
+    `).join('');
+  }
+
+  function aplicarConciliacion() {
+    const bancoName = document.getElementById('inpNombreBanco').value.trim() || 'Banco Cuenta Corriente';
+    const libros = num(document.getElementById('inpBancoLibros').value);
+    const extracto = num(document.getElementById('inpBancoExtracto').value);
+    state.conciliacion.nombreBanco = bancoName;
+    state.conciliacion.saldoLibros = document.getElementById('inpBancoLibros').value;
+    state.conciliacion.saldoExtracto = document.getElementById('inpBancoExtracto').value;
+
+    const bancoBase = state.cuentas.find(c => normName(c.nombre) === normName(bancoName));
+    if (bancoBase && libros > 0) {
+      bancoBase.saldoD = libros;
+      bancoBase.saldoH = 0;
+    }
+
+    state.ajustesConciliacion = [];
+    let netoLibros = 0;
+    let netoTransitorias = 0;
+
+    state.conciliacion.diferencias.forEach(d => {
+      const imp = num(d.importe);
+      if (imp <= 0) return;
+      if (d.clase === 'P' && d.cuenta.trim()) {
+        if (d.sentido === 'resta') {
+          state.ajustesConciliacion.push({ cuenta: d.cuenta.trim(), debe: imp, haber: 0, tipo: d.tipoCuenta || 'RN' });
+          state.ajustesConciliacion.push({ cuenta: bancoName, debe: 0, haber: imp, tipo: 'A' });
+          netoLibros -= imp;
+        } else {
+          state.ajustesConciliacion.push({ cuenta: bancoName, debe: imp, haber: 0, tipo: 'A' });
+          state.ajustesConciliacion.push({ cuenta: d.cuenta.trim(), debe: 0, haber: imp, tipo: d.tipoCuenta || 'RP' });
+          netoLibros += imp;
+        }
+      } else if (d.clase === 'T') {
+        netoTransitorias += (d.sentido === 'suma' ? imp : -imp);
+      }
+    });
+
+    const saldoConciliado = libros + netoLibros;
+    const res = document.getElementById('resConciliacion');
+    res.classList.remove('hidden');
+    res.innerHTML = `
+      <strong>Conciliación Bancaria Aplicada:</strong><br>
+      • Saldo s/ Libros inicial: $ ${fmt(libros)} | Ajustes permanentes netos: $ ${fmt(netoLibros)} → <strong>Saldo Real Ajustado: $ ${fmt(saldoConciliado)}</strong><br>
+      • Saldo s/ Extracto: $ ${fmt(extracto)} | Partidas transitorias netas: $ ${fmt(netoTransitorias)}
+    `;
+    renderCuentas();
+    saveState();
+    notify('Ajustes de Conciliación Bancaria aplicados.', 'success');
+  }
+
+  // Render Tab 4: Depuración de Deudores
+  function renderDepuraciones() {
+    const box = document.getElementById('listaDepuracion');
+    if (state.depuraciones.length === 0) {
+      box.innerHTML = `<div style="font-size:0.82rem; color:var(--text-muted);">No hay ajustes manuales A+ / A− cargados.</div>`;
+      return;
+    }
+    box.innerHTML = state.depuraciones.map(d => `
+      <div class="grid-4" style="background:var(--surface-alt); padding:0.65rem; border:1px solid var(--border); border-radius:6px; align-items:end;">
+        <label class="field">Cuenta existente en Saldos<input type="text" value="${escapeHtml(d.cuenta)}" placeholder="Ej: Deudores por Ventas" onchange="App.updDep('${d.id}', 'cuenta', this.value)"></label>
+        <label class="field">A+ (Ajuste Debe $)<input type="number" class="num" step="0.01" value="${d.aMas || ''}" onchange="App.updDep('${d.id}', 'aMas', this.value)"></label>
+        <label class="field">A− (Ajuste Haber $)<input type="number" class="num" step="0.01" value="${d.aMenos || ''}" onchange="App.updDep('${d.id}', 'aMenos', this.value)"></label>
+        <button class="btn-danger btn-sm" onclick="App.delDep('${d.id}')">Eliminar</button>
+      </div>
+    `).join('');
+  }
+
+  function crearAsientoDeudor() {
+    const tipo = document.getElementById('selTipoDeudor').value;
+    const origen = document.getElementById('inpDeudorOrigen').value.trim();
+    const destino = document.getElementById('inpDeudorDestino').value.trim();
+    const monto = num(document.getElementById('inpDeudorMonto').value);
+
+    if (!origen || !destino || monto <= 0) {
+      notify('Completá ambas cuentas y un importe mayor a cero.', 'error');
+      return;
+    }
+
+    const tipoDestino = tipo === 'incobrable' ? 'RN' : (tipo === 'prevision' ? 'REG_A_MINUS' : 'A');
+    state.asientos.push({
+      id: uid(),
+      fecha: new Date().toISOString().slice(0, 10),
+      concepto: `Depuración de deudores (${tipo})`,
+      lineas: [
+        { id: uid(), cuenta: destino, tipo: tipoDestino, debe: monto, haber: 0 },
+        { id: uid(), cuenta: origen, tipo: 'A', debe: 0, haber: monto }
+      ]
+    });
+
+    document.getElementById('inpDeudorMonto').value = '';
+    renderAsientos();
+    saveState();
+    notify('Asiento de depuración generado en la pestaña Asientos de Ajuste.', 'success');
+  }
+
+  // Render Tab 5: Asientos
+  function renderAsientos() {
+    const box = document.getElementById('listaAsientos');
+    if (state.asientos.length === 0) {
+      box.innerHTML = `<div style="text-align:center; padding:2rem; color:var(--text-muted); border:1px dashed var(--border); border-radius:8px;">No hay asientos de ajuste cargados. Pulsá <strong>+ Nuevo Asiento Manual</strong> para registrar devengamientos, amortizaciones o CMV.</div>`;
+      return;
+    }
+
+    box.innerHTML = state.asientos.map((a, idx) => {
+      const sumD = a.lineas.reduce((s, l) => s + num(l.debe), 0);
+      const sumH = a.lineas.reduce((s, l) => s + num(l.haber), 0);
+      const cuadrado = Math.abs(sumD - sumH) < 0.005 && sumD > 0;
+
+      return `
+        <div class="sub-panel" style="margin-bottom:0;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.75rem;">
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+              <strong>Asiento #${idx + 1}</strong>
+              <span class="badge ${cuadrado ? 'badge-ok' : 'badge-err'}">${cuadrado ? 'Cuadrado ($ ' + fmt(sumD) + ')' : 'Desbalanceado (D: ' + fmt(sumD) + ' / H: ' + fmt(sumH) + ')'}</span>
+            </div>
+            <button class="btn-danger btn-sm" onclick="App.delAsiento('${a.id}')">Eliminar Asiento</button>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:0.75rem;">
+            <label class="field">Fecha<input type="date" value="${a.fecha}" onchange="App.updAsiento('${a.id}', 'fecha', this.value)"></label>
+            <label class="field">Concepto / Leyenda<input type="text" value="${escapeHtml(a.concepto)}" placeholder="Ej: Devengamiento seguros / Amortización rodados" onchange="App.updAsiento('${a.id}', 'concepto', this.value)"></label>
+          </div>
+
+          <div class="table-wrap" style="background:#fff;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="text-align:left;">Cuenta</th>
+                  <th style="width:210px;">Clasificación (si es cuenta nueva)</th>
+                  <th style="width:130px; text-align:right;">Debe ($)</th>
+                  <th style="width:130px; text-align:right;">Haber ($)</th>
+                  <th style="width:60px; text-align:center;">Quitar</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${a.lineas.map(l => `
+                  <tr>
+                    <td><input type="text" value="${escapeHtml(l.cuenta)}" placeholder="Nombre de cuenta..." onchange="App.updLinea('${a.id}', '${l.id}', 'cuenta', this.value)"></td>
+                    <td>
+                      <select onchange="App.updLinea('${a.id}', '${l.id}', 'tipo', this.value)">
+                        ${Object.entries(ACCOUNT_TYPES).map(([k, label]) => `<option value="${k}" ${l.tipo === k ? 'selected' : ''}>${label}</option>`).join('')}
+                      </select>
+                    </td>
+                    <td><input type="number" class="num" step="0.01" value="${l.debe || ''}" placeholder="0.00" onchange="App.updLinea('${a.id}', '${l.id}', 'debe', this.value)"></td>
+                    <td><input type="number" class="num" step="0.01" value="${l.haber || ''}" placeholder="0.00" onchange="App.updLinea('${a.id}', '${l.id}', 'haber', this.value)"></td>
+                    <td style="text-align:center;"><button class="btn-ghost btn-sm" onclick="App.delLinea('${a.id}', '${l.id}')">✕</button></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-top:0.6rem;">
+            <button class="btn-ghost btn-sm" onclick="App.addLinea('${a.id}')">+ Agregar Renglón</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // Core Worksheet Calculation (10 Columns)
+  function calcularPlanilla(silent = false) {
+    if (state.cuentas.length === 0) {
+      if (!silent) notify('Primero cargá al menos una cuenta en Saldos Iniciales.', 'error');
+      return;
+    }
+
+    // 1. Base accounts excluding manual Capital
+    const rows = state.cuentas
+      .filter(c => c.nombre.trim() && normName(c.nombre) !== 'capital')
+      .map(c => ({
+        id: c.id,
+        nombre: c.nombre.trim(),
+        tipo: c.tipo,
+        saldoD: num(c.saldoD),
+        saldoH: num(c.saldoH),
+        ajusteD: 0,
+        ajusteH: 0,
+        esNueva: false,
+        esCapital: false
+      }));
+
+    // 2. Automatic Capital row
+    const cap = getCapitalInicial();
+    if (Math.abs(cap) > 0.005) {
+      rows.push({
+        id: 'capital_auto',
+        nombre: 'Capital',
+        tipo: 'PN',
+        saldoD: cap < 0 ? Math.abs(cap) : 0,
+        saldoH: cap > 0 ? cap : 0,
+        ajusteD: 0,
+        ajusteH: 0,
+        esNueva: true,
+        esCapital: true
+      });
+    }
+
+    // Helper to apply adjustment to existing or new row
+    const aplicarMovimiento = (cuentaNombre, debe, haber, tipoFallback = 'A') => {
+      const key = normName(cuentaNombre);
+      if (!key) return;
+      let row = rows.find(r => normName(r.nombre) === key);
+      if (!row) {
+        row = {
+          id: uid(),
+          nombre: cuentaNombre.trim(),
+          tipo: tipoFallback,
+          saldoD: 0,
+          saldoH: 0,
+          ajusteD: 0,
+          ajusteH: 0,
+          esNueva: true,
+          esCapital: false
+        };
+        rows.push(row);
+      }
+      row.ajusteD += num(debe);
+      row.ajusteH += num(haber);
+    };
+
+    // 3. Apply Depuración manual
+    state.depuraciones.forEach(d => {
+      if (!d.cuenta.trim()) return;
+      const target = rows.find(r => !r.esCapital && normName(r.nombre) === normName(d.cuenta));
+      if (target) {
+        target.ajusteD += num(d.aMas);
+        target.ajusteH += num(d.aMenos);
+      }
+    });
+
+    // 4. Apply Arqueo & Conciliación adjustments
+    state.ajustesArqueo.forEach(a => aplicarMovimiento(a.cuenta, a.debe, a.haber, a.tipo));
+    state.ajustesConciliacion.forEach(a => aplicarMovimiento(a.cuenta, a.debe, a.haber, a.tipo));
+
+    // 5. Apply balanced Journal Entries
+    state.asientos.forEach(a => {
+      const sumD = a.lineas.reduce((s, l) => s + num(l.debe), 0);
+      const sumH = a.lineas.reduce((s, l) => s + num(l.haber), 0);
+      if (Math.abs(sumD - sumH) < 0.005 && sumD > 0) {
+        a.lineas.forEach(l => aplicarMovimiento(l.cuenta, l.debe, l.haber, l.tipo));
+      }
+    });
+
+    // 6. Compute Adjusted Balances & 4-Column Distribution
+    rows.forEach(r => {
+      const neto = (r.saldoD + r.ajusteD) - (r.saldoH + r.ajusteH);
+      const absNeto = Math.abs(neto);
+
+      if (r.tipo === 'REG_A_PLUS') {
+        r.ajD = absNeto;
+        r.ajH = 0;
+      } else if (r.tipo === 'REG_A_MINUS') {
+        r.ajD = 0;
+        r.ajH = absNeto;
+      } else {
+        r.ajD = neto > 0 ? neto : 0;
+        r.ajH = neto < 0 ? absNeto : 0;
+      }
+
+      r.activo = 0;
+      r.pasivoPN = 0;
+      r.rn = 0;
+      r.rp = 0;
+
+      if (r.tipo === 'A' || r.tipo === 'REG_A_PLUS') r.activo = r.ajD;
+      else if (r.tipo === 'REG_A_MINUS') r.activo = -r.ajH;
+      else if (r.tipo === 'P' || r.tipo === 'PN') r.pasivoPN = r.ajH;
+      else if (r.tipo === 'RN') r.rn = r.ajD;
+      else if (r.tipo === 'RP') r.rp = r.ajH;
+    });
+
+    // 7. Subtotals
+    const sub = rows.reduce((acc, r) => {
+      acc.saldoD += r.saldoD;
+      acc.saldoH += r.saldoH;
+      acc.ajusteD += r.ajusteD;
+      acc.ajusteH += r.ajusteH;
+      acc.ajD += r.ajD;
+      acc.ajH += r.ajH;
+      acc.activo += r.activo;
+      acc.pasivoPN += r.pasivoPN;
+      acc.rn += r.rn;
+      acc.rp += r.rp;
+      return acc;
+    }, { saldoD:0, saldoH:0, ajusteD:0, ajusteH:0, ajD:0, ajH:0, activo:0, pasivoPN:0, rn:0, rp:0 });
+
+    // 8. Net Income / Loss (Resultado del Ejercicio)
+    const difPat = sub.activo - sub.pasivoPN;
+    const difRes = sub.rp - sub.rn; // > 0 ganancia, < 0 pérdida
+
+    const resEjercicio = {
+      valor: Math.abs(difRes),
+      esGanancia: difRes >= 0,
+      colActivo: difPat < 0 ? Math.abs(difPat) : 0,
+      colPasivo: difPat > 0 ? difPat : 0,
+      colRN: difRes > 0 ? difRes : 0,
+      colRP: difRes < 0 ? Math.abs(difRes) : 0
+    };
+
+    const tot = {
+      activo: sub.activo + resEjercicio.colActivo,
+      pasivoPN: sub.pasivoPN + resEjercicio.colPasivo,
+      rn: sub.rn + resEjercicio.colRN,
+      rp: sub.rp + resEjercicio.colRP
+    };
+
+    renderWorksheetTable(rows, sub, resEjercicio, tot);
+    state.planillaCalculada = true;
+    saveState();
+
+    if (!silent) {
+      switchTab('planilla');
+      const cuadraBalance = Math.abs(tot.activo - tot.pasivoPN) < 0.01;
+      const cuadraResultados = Math.abs(tot.rn - tot.rp) < 0.01;
+      if (cuadraBalance && cuadraResultados) {
+        notify(`Planilla calculada y cuadrada. ${resEjercicio.esGanancia ? 'Ganancia' : 'Pérdida'} del ejercicio: $ ${fmt(resEjercicio.valor)}.`, 'success');
+      } else {
+        notify('Atención: Revisá la clasificación de cuentas o asientos desbalanceados, las columnas finales presentan diferencias.', 'error');
+      }
+    }
+  }
+
+  function renderWorksheetTable(rows, sub, res, tot) {
+    const tbody = document.getElementById('tbodyPlanilla');
+    const tfoot = document.getElementById('tfootPlanilla');
+    const editable = state.modoEdicion;
+
+    tbody.innerHTML = rows.map(r => `
+      <tr>
+        <td>
+          <strong>${escapeHtml(r.nombre)}</strong>
+          <span class="badge badge-type">${r.tipo === 'REG_A_PLUS' ? 'Reg A+' : r.tipo === 'REG_A_MINUS' ? 'Reg A−' : r.tipo}</span>
+          ${r.esNueva ? '<span class="badge badge-new">Nueva</span>' : ''}
+        </td>
+        <td class="num">${editable && !r.esCapital ? `<input type="number" class="num" step="0.01" value="${r.saldoD || ''}" onchange="App.editInline('${escapeHtml(r.nombre)}', 'saldoD', this.value)">` : fmt(r.saldoD)}</td>
+        <td class="num">${editable && !r.esCapital ? `<input type="number" class="num" step="0.01" value="${r.saldoH || ''}" onchange="App.editInline('${escapeHtml(r.nombre)}', 'saldoH', this.value)">` : fmt(r.saldoH)}</td>
+        <td class="num col-ajustes">${fmt(r.ajusteD)}</td>
+        <td class="num col-ajustes">${fmt(r.ajusteH)}</td>
+        <td class="num col-ajustados">${fmt(r.ajD)}</td>
+        <td class="num col-ajustados">${fmt(r.ajH)}</td>
+        <td class="num col-activo">${fmt(r.activo)}</td>
+        <td class="num col-pasivo">${fmt(r.pasivoPN)}</td>
+        <td class="num col-rn">${fmt(r.rn)}</td>
+        <td class="num col-rp">${fmt(r.rp)}</td>
+      </tr>
+    `).join('');
+
+    tfoot.innerHTML = `
+      <tr class="row-subtotal">
+        <td>SUBTOTALES</td>
+        <td class="num">${fmt(sub.saldoD)}</td>
+        <td class="num">${fmt(sub.saldoH)}</td>
+        <td class="num">${fmt(sub.ajusteD)}</td>
+        <td class="num">${fmt(sub.ajusteH)}</td>
+        <td class="num">${fmt(sub.ajD)}</td>
+        <td class="num">${fmt(sub.ajH)}</td>
+        <td class="num">${fmt(sub.activo)}</td>
+        <td class="num">${fmt(sub.pasivoPN)}</td>
+        <td class="num">${fmt(sub.rn)}</td>
+        <td class="num">${fmt(sub.rp)}</td>
+      </tr>
+      ${res.valor > 0.005 ? `
+      <tr class="row-resultado">
+        <td>RESULTADO DEL EJERCICIO</td>
+        <td colspan="6" style="text-align:center;">${res.esGanancia ? '▲ GANANCIA DEL EJERCICIO' : '▼ PÉRDIDA DEL EJERCICIO'}</td>
+        <td class="num">${fmt(res.colActivo)}</td>
+        <td class="num">${fmt(res.colPasivo)}</td>
+        <td class="num">${fmt(res.colRN)}</td>
+        <td class="num">${fmt(res.colRP)}</td>
+      </tr>` : ''}
+      <tr class="row-total">
+        <td>SUMAS IGUALES / TOTALES</td>
+        <td class="num">${fmt(sub.saldoD)}</td>
+        <td class="num">${fmt(sub.saldoH)}</td>
+        <td class="num">${fmt(sub.ajusteD)}</td>
+        <td class="num">${fmt(sub.ajusteH)}</td>
+        <td class="num">${fmt(sub.ajD)}</td>
+        <td class="num">${fmt(sub.ajH)}</td>
+        <td class="num">${fmt(tot.activo)}</td>
+        <td class="num">${fmt(tot.pasivoPN)}</td>
+        <td class="num">${fmt(tot.rn)}</td>
+        <td class="num">${fmt(tot.rp)}</td>
+      </tr>
+    `;
+  }
+
+  // Render Tab 7: Libro Diario & Mayor
+  function getAllAdjustmentsList() {
+    const entries = [];
+    if (state.ajustesArqueo.length > 0) {
+      entries.push({ titulo: 'Ajuste por Arqueo de Caja', fecha: '-', lineas: state.ajustesArqueo });
+    }
+    if (state.ajustesConciliacion.length > 0) {
+      entries.push({ titulo: 'Ajuste por Conciliación Bancaria', fecha: '-', lineas: state.ajustesConciliacion });
+    }
+    state.depuraciones.forEach(d => {
+      if (d.cuenta.trim() && (num(d.aMas) > 0 || num(d.aMenos) > 0)) {
+        entries.push({
+          titulo: `Depuración manual: ${d.cuenta}`,
+          fecha: '-',
+          lineas: [{ cuenta: d.cuenta, debe: num(d.aMas), haber: num(d.aMenos) }]
+        });
+      }
+    });
+    state.asientos.forEach((a, i) => {
+      entries.push({
+        titulo: a.concepto || `Asiento de Ajuste #${i + 1}`,
+        fecha: a.fecha || '-',
+        lineas: a.lineas
+      });
+    });
+    return entries;
+  }
+
+  function renderLibros() {
+    const diarioBox = document.getElementById('vistaLibroDiario');
+    const entries = getAllAdjustmentsList();
+
+    if (entries.length === 0) {
+      diarioBox.innerHTML = `<div style="color:var(--text-muted); font-size:0.86rem;">Aún no hay ajustes registrados para mostrar en el Libro Diario.</div>`;
+    } else {
+      diarioBox.innerHTML = entries.map((e, idx) => `
+        <div class="sub-panel" style="padding:0.75rem;">
+          <div style="display:flex; justify-content:space-between; font-size:0.82rem; color:var(--primary); font-weight:700; margin-bottom:0.4rem;">
+            <span>Asiento #${idx + 1} — ${escapeHtml(e.titulo)}</span>
+            <span>${escapeHtml(e.fecha)}</span>
+          </div>
+          <table>
+            <thead><tr><th style="text-align:left;">Cuenta</th><th style="text-align:right; width:110px;">Debe</th><th style="text-align:right; width:110px;">Haber</th></tr></thead>
+            <tbody>
+              ${e.lineas.map(l => `<tr><td>${escapeHtml(l.cuenta)}</td><td class="num">${fmt(num(l.debe))}</td><td class="num">${fmt(num(l.haber))}</td></tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      `).join('');
+    }
+
+    // Mayor selector
+    const accountNames = new Set();
+    state.cuentas.forEach(c => { if (c.nombre.trim()) accountNames.add(c.nombre.trim()); });
+    entries.forEach(e => e.lineas.forEach(l => { if (l.cuenta.trim()) accountNames.add(l.cuenta.trim()); }));
+
+    const sel = document.getElementById('selCuentaMayor');
+    const prev = sel.value;
+    const list = Array.from(accountNames);
+    sel.innerHTML = list.length
+      ? list.map(n => `<option value="${escapeHtml(n)}" ${n === prev ? 'selected' : ''}>${escapeHtml(n)}</option>`).join('')
+      : `<option value="">Sin cuentas disponibles</option>`;
+
+    renderMayorDetail();
+  }
+
+  function renderMayorDetail() {
+    const mayorBox = document.getElementById('vistaLibroMayor');
+    const targetName = document.getElementById('selCuentaMayor').value;
+    if (!targetName) {
+      mayorBox.innerHTML = `<div style="color:var(--text-muted); font-size:0.86rem;">Seleccioná una cuenta para visualizar su mayor.</div>`;
+      return;
+    }
+
+    const key = normName(targetName);
+    const movs = [];
+    const base = state.cuentas.find(c => normName(c.nombre) === key);
+    if (base) {
+      movs.push({ detalle: 'Saldo Inicial', debe: num(base.saldoD), haber: num(base.saldoH) });
+    }
+
+    getAllAdjustmentsList().forEach(e => {
+      e.lineas.forEach(l => {
+        if (normName(l.cuenta) === key) {
+          movs.push({ detalle: e.titulo, debe: num(l.debe), haber: num(l.haber) });
+        }
+      });
+    });
+
+    let saldo = 0;
+    mayorBox.innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th style="text-align:left;">Concepto</th>
+            <th style="text-align:right;">Debe</th>
+            <th style="text-align:right;">Haber</th>
+            <th style="text-align:right;">Saldo</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${movs.map(m => {
+            saldo += (m.debe - m.haber);
+            return `<tr>
+              <td>${escapeHtml(m.detalle)}</td>
+              <td class="num">${fmt(m.debe)}</td>
+              <td class="num">${fmt(m.haber)}</td>
+              <td class="num" style="font-weight:700;">${saldo >= 0 ? 'D ' + fmt(saldo) : 'H ' + fmt(Math.abs(saldo))}</td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    `;
+  }
+
+  // Public API for inline handlers
+  window.App = {
+    updCuenta(id, field, val) {
+      const c = state.cuentas.find(x => x.id === id);
+      if (!c) return;
+      c[field] = (field === 'saldoD' || field === 'saldoH') ? num(val) : val;
+      renderCuentas();
+      saveState();
+    },
+    delCuenta(id) {
+      state.cuentas = state.cuentas.filter(x => x.id !== id);
+      renderCuentas();
+      saveState();
+    },
+    updItemArqueo(id, field, val) {
+      const it = state.arqueo.items.find(x => x.id === id);
+      if (!it) return;
+      it[field] = field === 'monto' ? num(val) : val;
+      saveState();
+    },
+    delItemArqueo(id) {
+      state.arqueo.items = state.arqueo.items.filter(x => x.id !== id);
+      renderArqueo();
+      saveState();
+    },
+    updDifBanco(id, field, val) {
+      const d = state.conciliacion.diferencias.find(x => x.id === id);
+      if (!d) return;
+      d[field] = field === 'importe' ? num(val) : val;
+      saveState();
+    },
+    delDifBanco(id) {
+      state.conciliacion.diferencias = state.conciliacion.diferencias.filter(x => x.id !== id);
+      renderConciliacion();
+      saveState();
+    },
+    updDep(id, field, val) {
+      const d = state.depuraciones.find(x => x.id === id);
+      if (!d) return;
+      d[field] = (field === 'aMas' || field === 'aMenos') ? num(val) : val;
+      saveState();
+    },
+    delDep(id) {
+      state.depuraciones = state.depuraciones.filter(x => x.id !== id);
+      renderDepuraciones();
+      saveState();
+    },
+    updAsiento(id, field, val) {
+      const a = state.asientos.find(x => x.id === id);
+      if (!a) return;
+      a[field] = val;
+      saveState();
+    },
+    delAsiento(id) {
+      state.asientos = state.asientos.filter(x => x.id !== id);
+      renderAsientos();
+      saveState();
+    },
+    addLinea(asientoId) {
+      const a = state.asientos.find(x => x.id === asientoId);
+      if (!a) return;
+      a.lineas.push({ id: uid(), cuenta: '', tipo: 'A', debe: 0, haber: 0 });
+      renderAsientos();
+      saveState();
+    },
+    delLinea(asientoId, lineaId) {
+      const a = state.asientos.find(x => x.id === asientoId);
+      if (!a) return;
+      a.lineas = a.lineas.filter(l => l.id !== lineaId);
+      renderAsientos();
+      saveState();
+    },
+    updLinea(asientoId, lineaId, field, val) {
+      const a = state.asientos.find(x => x.id === asientoId);
+      if (!a) return;
+      const l = a.lineas.find(x => x.id === lineaId);
+      if (!l) return;
+      l[field] = (field === 'debe' || field === 'haber') ? num(val) : val;
+      renderAsientos();
+      saveState();
+    },
+    editInline(nombreCuenta, field, val) {
+      const c = state.cuentas.find(x => normName(x.nombre) === normName(nombreCuenta));
+      if (!c) return;
+      c[field] = num(val);
+      renderCuentas();
+      calcularPlanilla(true);
+    }
+  };
+
+  // Sample dataset
+  function cargarEjemplo() {
+    state = {
+      cuentas: [
+        { id: uid(), nombre: 'Caja', saldoD: 150000, saldoH: 0, tipo: 'A' },
+        { id: uid(), nombre: 'Banco Cuenta Corriente', saldoD: 420000, saldoH: 0, tipo: 'A' },
+        { id: uid(), nombre: 'Deudores por Ventas', saldoD: 280000, saldoH: 0, tipo: 'A' },
+        { id: uid(), nombre: 'Mercaderías', saldoD: 650000, saldoH: 0, tipo: 'A' },
+        { id: uid(), nombre: 'Rodados', saldoD: 1200000, saldoH: 0, tipo: 'A' },
+        { id: uid(), nombre: 'Amort. Acumulada Rodados', saldoD: 0, saldoH: 240000, tipo: 'REG_A_MINUS' },
+        { id: uid(), nombre: 'Proveedores', saldoD: 0, saldoH: 310000, tipo: 'P' },
+        { id: uid(), nombre: 'Ventas', saldoD: 0, saldoH: 1450000, tipo: 'RP' },
+        { id: uid(), nombre: 'Alquileres Perdidos', saldoD: 180000, saldoH: 0, tipo: 'RN' }
+      ],
+      arqueo: {
+        saldoLibros: '150000',
+        arqueoFisico: '124500',
+        items: [
+          { id: uid(), cuenta: 'Anticipo a Proveedores', monto: 25000, tipo: 'A' }
+        ]
+      },
+      conciliacion: {
+        nombreBanco: 'Banco Cuenta Corriente',
+        saldoLibros: '420000',
+        saldoExtracto: '405000',
+        diferencias: [
+          { id: uid(), concepto: 'Comisiones y mantenimiento bancario', clase: 'P', sentido: 'resta', importe: 15000, cuenta: 'Gastos Bancarios', tipoCuenta: 'RN' }
+        ]
+      },
+      depuraciones: [],
+      asientos: [
+        {
+          id: uid(),
+          fecha: new Date().toISOString().slice(0, 10),
+          concepto: 'Costo de Mercaderías Vendidas (CMV)',
+          lineas: [
+            { id: uid(), cuenta: 'Costo de Mercaderías Vendidas', tipo: 'RN', debe: 410000, haber: 0 },
+            { id: uid(), cuenta: 'Mercaderías', tipo: 'A', debe: 0, haber: 410000 }
+          ]
+        },
+        {
+          id: uid(),
+          fecha: new Date().toISOString().slice(0, 10),
+          concepto: 'Amortización anual de Rodados (20%)',
+          lineas: [
+            { id: uid(), cuenta: 'Amortización Rodados', tipo: 'RN', debe: 240000, haber: 0 },
+            { id: uid(), cuenta: 'Amort. Acumulada Rodados', tipo: 'REG_A_MINUS', debe: 0, haber: 240000 }
+          ]
+        }
+      ],
+      ajustesArqueo: [],
+      ajustesConciliacion: [],
+      modoEdicion: false,
+      planillaCalculada: false
+    };
+
+    renderCuentas();
+    renderArqueo();
+    renderConciliacion();
+    renderDepuraciones();
+    renderAsientos();
+    aplicarArqueo();
+    aplicarConciliacion();
+    calcularPlanilla(false);
+  }
+
+  // Event Bindings
+  document.addEventListener('DOMContentLoaded', () => {
+    loadState();
+    renderCuentas();
+    renderArqueo();
+    renderConciliacion();
+    renderDepuraciones();
+    renderAsientos();
+    if (state.planillaCalculada) calcularPlanilla(true);
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById('btnAgregarCuenta').addEventListener('click', () => {
+      state.cuentas.push({ id: uid(), nombre: '', saldoD: 0, saldoH: 0, tipo: 'A' });
+      renderCuentas();
+      saveState();
+    });
+
+    document.getElementById('btnAddItemArqueo').addEventListener('click', () => {
+      state.arqueo.items.push({ id: uid(), cuenta: '', monto: 0, tipo: 'A' });
+      renderArqueo();
+      saveState();
+    });
+    document.getElementById('btnAplicarArqueo').addEventListener('click', aplicarArqueo);
+
+    document.getElementById('btnAddDifBanco').addEventListener('click', () => {
+      state.conciliacion.diferencias.push({ id: uid(), concepto: '', clase: 'P', sentido: 'resta', importe: 0, cuenta: '', tipoCuenta: 'RN' });
+      renderConciliacion();
+      saveState();
+    });
+    document.getElementById('btnAplicarConciliacion').addEventListener('click', aplicarConciliacion);
+
+    document.getElementById('btnAddDepuracion').addEventListener('click', () => {
+      state.depuraciones.push({ id: uid(), cuenta: '', aMas: 0, aMenos: 0 });
+      renderDepuraciones();
+      saveState();
+    });
+    document.getElementById('btnAplicarDepuracion').addEventListener('click', () => {
+      const res = document.getElementById('resDepuracion');
+      res.classList.remove('hidden');
+      res.textContent = 'Ajustes manuales A+ y A− listos. Recalculando planilla...';
+      calcularPlanilla(false);
+    });
+    document.getElementById('btnCrearAsientoDeudor').addEventListener('click', crearAsientoDeudor);
+
+    document.getElementById('btnNuevoAsiento').addEventListener('click', () => {
+      state.asientos.push({
+        id: uid(),
+        fecha: new Date().toISOString().slice(0, 10),
+        concepto: '',
+        lineas: [
+          { id: uid(), cuenta: '', tipo: 'A', debe: 0, haber: 0 },
+          { id: uid(), cuenta: '', tipo: 'A', debe: 0, haber: 0 }
+        ]
+      });
+      renderAsientos();
+      saveState();
+    });
+
+    document.getElementById('btnCalcular').addEventListener('click', () => calcularPlanilla(false));
+    document.getElementById('btnRecalcularPlanilla').addEventListener('click', () => calcularPlanilla(false));
+
+    document.getElementById('btnModoEdicion').addEventListener('click', () => {
+      state.modoEdicion = !state.modoEdicion;
+      document.getElementById('badgeEditActivo').classList.toggle('hidden', !state.modoEdicion);
+      document.getElementById('btnModoEdicion').textContent = state.modoEdicion ? '💾 Salir Edición' : '✏️ Edición Rápida';
+      if (state.planillaCalculada) calcularPlanilla(true);
+      notify(state.modoEdicion ? 'Modo edición rápida activado en columnas de Saldos.' : 'Modo edición desactivado.', 'info');
+    });
+
+    document.getElementById('btnCargarEjemplo').addEventListener('click', async () => {
+      if (state.cuentas.length > 0) {
+        const ok = await confirmModal('Cargar ejemplo práctico', 'Esto reemplazará los datos actuales por un ejercicio completo de ejemplo. ¿Continuar?');
+        if (!ok) return;
+      }
+      cargarEjemplo();
+    });
+
+    document.getElementById('btnImprimir').addEventListener('click', () => {
+      if (!state.planillaCalculada) calcularPlanilla(true);
+      switchTab('planilla');
+      setTimeout(() => window.print(), 150);
+    });
+    document.getElementById('btnImprimirPlanilla').addEventListener('click', () => window.print());
+
+    document.getElementById('btnExportar').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `balance_10_columnas_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    document.getElementById('btnImportar').addEventListener('click', () => document.getElementById('fileImport').click());
+    document.getElementById('fileImport').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          if (!Array.isArray(imported.cuentas)) throw new Error('Formato inválido');
+          state = { ...state, ...imported };
+          saveState();
+          renderCuentas();
+          renderArqueo();
+          renderConciliacion();
+          renderDepuraciones();
+          renderAsientos();
+          if (state.planillaCalculada) calcularPlanilla(true);
+          notify('Copia de seguridad importada correctamente.', 'success');
+        } catch (err) {
+          notify('El archivo seleccionado no es un respaldo JSON válido.', 'error');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('btnReiniciar').addEventListener('click', async () => {
+      const ok = await confirmModal('Limpiar toda la aplicación', 'Se borrarán todas las cuentas, arqueos, conciliaciones y asientos guardados. ¿Estás seguro?');
+      if (!ok) return;
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    });
+
+    document.getElementById('selCuentaMayor').addEventListener('change', renderMayorDetail);
+  });
+})();
+</script>
+</body>
+</html>
